@@ -15,7 +15,7 @@ class StudentController extends Controller
     public function store(StudentRequest $request): JsonResponse
     {
         return (new StudentResource(Student::create($request->validated())))
-            ->response()->setStatusCode(200);
+            ->response()->setStatusCode(201);
     }
     public function show(Student $student): StudentResource { return new StudentResource($student); }
     public function update(StudentRequest $request, Student $student): StudentResource
